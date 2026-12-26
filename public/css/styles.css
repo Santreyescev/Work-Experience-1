@@ -825,6 +825,8 @@ img {
     align-items: stretch;
   }
 
+
+
   .hero-text,
   .hero-media {
     width: 100%;
@@ -832,6 +834,14 @@ img {
     min-width: 0;
     flex: 0 1 auto;
   }
+
+  .hero-media {
+    order: -1;
+}
+
+.hero-text {
+    order: 0;
+}
 
   .hero-image {
     width: 100%;
@@ -937,6 +947,28 @@ img {
     gap: 24px;
   }
 
+  .hero-media {
+    order: -1;
+    flex: 0 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-text {
+    order: 0;
+    flex: 0 1 auto;
+    width: 100%;
+    min-height: 0;
+}
+.hero {
+    padding: 32px 0 40px;
+}
+
+.hero-inner {
+    gap: 5px;
+    align-items: stretch;
+}
+
   .hero-inner > * {
     width: 100%;
     min-width: 0;
@@ -1025,7 +1057,7 @@ img {
   }
 
   .playbook-grid > * {
-    min-width: 0;
+    min-width: 0;00
     width: 100%;
     box-sizing: border-box;
   }
