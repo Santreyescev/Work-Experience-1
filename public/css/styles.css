@@ -266,10 +266,13 @@ img {
   margin-top: 32px;
 }
 
+
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  flex: 0 1 600px;
+  min-width: 0;
+  max-width: 100%;
 }
+
 
 .hero-image {
   width: 100%;
@@ -809,3 +812,260 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Tablet hero layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+
+
+  .hero-text,
+  .hero-media {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .hero-media {
+    order: -1;
+}
+
+.hero-text {
+    order: 0;
+}
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* Task 1: Responsive fixes */
+
+/* Prevent content from exceeding the screen width */
+@media (max-width: 768px) {
+  .container,
+  main,
+  section {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .feature-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-row > * {
+    min-width: 0;
+  }
+}
+
+/* Stack feature cards on smaller screens */
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* TASK 1 - Fix overlapping iPad navigation */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .site-header--home .nav-links li {
+    flex-shrink: 1;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 8px 10px;
+  }
+}
+
+/* TASK 1 - Mobile responsive layout */
+@media (max-width: 768px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .container, main, section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .feature-row,
+  .feature-row-reverse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .feature-row > *,
+  .feature-row-reverse > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .feature-media img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* TASK 1 - Phone layout corrections */
+@media (max-width: 768px) {
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero-media {
+    order: -1;
+    flex: 0 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-text {
+    order: 0;
+    flex: 0 1 auto;
+    width: 100%;
+    min-height: 0;
+}
+.hero {
+    padding: 32px 0 40px;
+}
+
+.hero-inner {
+    gap: 5px;
+    align-items: stretch;
+}
+
+  .hero-inner > * {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .feature-row,
+  .feature-row-reverse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .feature-copy,
+  .feature-media {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .feature-media img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Task 1 - Stack features on mobile */
+@media screen and (max-width: 768px) {
+  .feature-row,
+  .feature-row.feature-row--reverse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .feature-row > * {
+    min-width: 0;
+  }
+
+  .feature-media img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+/* TASK 1 - Mobile navigation fix */
+@media screen and (max-width: 768px) {
+  .site-header--home .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-header--home .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .site-header--home .nav-links li {
+    min-width: 0;
+  }
+
+  .site-header--home .nav-links a {
+    display: block;
+    padding: 8px;
+    white-space: normal;
+  }
+}
+
+/* TASK 1: Fix Growth Playbook cards on mobile */
+@media screen and (max-width: 768px) {
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .playbook-grid > * {
+    min-width: 0;00
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .playbook-grid img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
